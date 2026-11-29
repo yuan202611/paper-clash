@@ -1,0 +1,6 @@
+const Particles = {
+ list: [], rings: [],
+ impact(x,y,color,block){this.rings.push({x,y,color,life:.42,block});for(let i=0;i<(block?15:36);i++){const a=i*2.39996,v=100+(i%7)*65;this.list.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.32+(i%5)*.05,size:4+i%8,color:i%3===0?color:i%2?'#fff2c0':'#d29a36',a});}},
+ update(dt){for(const p of this.list){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=170*dt;p.life-=dt;}for(const r of this.rings)r.life-=dt;this.list=this.list.filter(p=>p.life>0);this.rings=this.rings.filter(p=>p.life>0);},
+ draw(ctx){for(const r of this.rings){const age=.42-r.life;ctx.save();ctx.translate(r.x,r.y);ctx.globalAlpha=r.life/.42;ctx.strokeStyle='#fff4c7';ctx.lineWidth=6;ctx.beginPath();ctx.arc(0,0,30+age*230,0,7);ctx.stroke();ctx.fillStyle=r.color;ctx.beginPath();for(let i=0;i<24;i++){const a=i*Math.PI/12,rad=i%2?28:100*(r.life/.42);ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad);}ctx.closePath();ctx.fill();ctx.fillStyle='#fff5cf';ctx.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,rad=i%2?14:66;ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad);}ctx.closePath();ctx.fill();ctx.restore();}for(const p of this.list){ctx.save();ctx.globalAlpha=Math.min(1,p.life*5);ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-2,p.size,4);ctx.restore();}}
+};

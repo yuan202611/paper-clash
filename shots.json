@@ -1,0 +1,26 @@
+[
+  {
+    "name": "1-spirit-break.jpg",
+    "query": "?replay=impact",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "name": "2-shadow-duel.jpg",
+    "query": "?page=versus",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "name": "3-move-scroll.jpg",
+    "query": "?page=moves",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "name": "4-vermilion-wins.jpg",
+    "query": "?replay=victory",
+    "width": 1280,
+    "height": 800
+  }
+]
